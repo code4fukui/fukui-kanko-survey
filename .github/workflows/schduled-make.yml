@@ -1,16 +1,27 @@
 name: Scheduled 
 
 on:
-  schedule:
-    # 4:25分に実行 JST-9+24=19(UTC)
-    - cron: '25 19 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'monthly/*.csv'
+
+permissions:
+  contents: write
 
 jobs:
   build:
+    if: github.repository == 'code4fukui/fukui-kanko-survey' && github.ref == 'refs/heads/master'
+    concurrency:
+      group: update-data
+      cancel-in-progress: false
     name: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
+        with:
+          ref: master
       - uses: denoland/setup-deno@v1
         with:
           deno-version: v1.x
@@ -21,9 +32,12 @@ jobs:
         run: |
           git config --global user.email "workflow@example.com"
           git config --global user.name "workflow user"
-          git add .
-          git commit -m 'update data' && git push ${REPO} HEAD:${{github.event.pull_request.head.ref}} || true
-          git push
+          git add -- fiscalyearly/ all.csv
+          if ! git diff --cached --quiet; then
+            git commit -m 'update data'
+            git pull --rebase origin master
+            git push origin HEAD:master
+          fi
       - name: Notify Slack on failure
         if: failure()
         run: |
