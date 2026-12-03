@@ -32,7 +32,8 @@ jobs:
         run: |
           git config --global user.email "workflow@example.com"
           git config --global user.name "workflow user"
-          git add -- fiscalyearly/ all.csv
+          # all.csv is not committed (over GitHub's 100MB file limit); pages.yml publishes it
+          git add -- fiscalyearly/
           if ! git diff --cached --quiet; then
             git commit -m 'update data'
             git pull --rebase origin master
