@@ -1,0 +1,42 @@
+name: Deploy Pages
+
+# all.csv exceeds GitHub's 100MB per-file limit, so it is not committed.
+# This workflow regenerates it from monthly/ and publishes the whole site.
+# Requires: Settings > Pages > Source = "GitHub Actions".
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: make all.csv
+        run: |
+          deno run -A makeYearly.js
+          ls -l all.csv
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

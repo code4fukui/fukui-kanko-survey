@@ -3,3 +3,6 @@
 node_modules/
 .DS_Store
 Thumbs.db
+
+# generated at deploy time by .github/workflows/pages.yml (exceeds GitHub 100MB file limit)
+/all.csv

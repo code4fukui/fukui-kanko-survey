@@ -20,7 +20,7 @@ The data covers approximately **98 tourist areas** across **17 municipalities** 
 
 | File | Description |
 |---|---|
-| [`all.csv`](all.csv) | All survey responses, one row per respondent. Updated daily. |
+| [`all.csv`](https://code4fukui.github.io/fukui-kanko-survey/all.csv) | All survey responses, one row per respondent. Updated daily. Not stored in the repository because it exceeds GitHub's 100MB file size limit; available only via GitHub Pages. |
 | [`all-cnt.csv`](all-cnt.csv) | Daily response count summary (`day`, `count`). |
 | [`byid/000.csv`](byid/000.csv) | Column schema template (header row only, no data). |
 | [`byid/{id}.csv`](byid/) | Survey responses filtered to a single area/facility. The 6-digit filename corresponds to the area ID in the area master. |
