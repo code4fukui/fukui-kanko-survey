@@ -10,6 +10,7 @@ const AREA_FILES = [
   "area20260521.csv",
   "area20260818.csv",
   "area20261124.csv",
+  "area20261211.csv",
 ];
 
 /** @type {Array<Record<string, string>>} */
