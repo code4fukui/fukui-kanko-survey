@@ -44,6 +44,7 @@ https://code4fukui.github.io/fukui-kanko-survey/byid/{id}.csv
 | [`area20260521.csv`](area20260521.csv) | Area master snapshot as of May 21, 2026. |
 | [`area20260818.csv`](area20260818.csv) | Area master snapshot as of August 18, 2026. |
 | [`area20261124.csv`](area20261124.csv) | Area master snapshot as of November 24, 2026. |
+| [`area20261211.csv`](area20261211.csv) | Area master snapshot as of December 11, 2026. |
 
 **Direct access via GitHub Pages:**
 ```
